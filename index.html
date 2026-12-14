@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reproductor de la invitación</title>
+  <title>Reproductor - Quince Años</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
@@ -37,17 +37,17 @@
   </style>
 </head>
 <body>
-  <div class="player" role="group" aria-label="Reproductor de audio de la invitación">
+  <div class="player" role="group" aria-label="Reproductor de Marta Albarracin - Quince Años">
     <button id="play" class="play" type="button" aria-label="Reproducir audio">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path id="symbol" d="M8 5v14l11-7z"/></svg>
     </button>
     <div class="details">
-      <span class="title" id="title">♫ Dale play para escuchar</span>
+      <span class="title" id="title">♫ Marta Albarracin - Quince Años</span>
       <input id="progress" class="progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posición del audio">
       <div class="times"><span id="now">0:00</span><span id="total">0:00</span></div>
     </div>
     <audio id="audio" preload="metadata">
-      <source src="./WhatsApp%20Audio%202026-11-01%20at%202.55.26%20PM.mpeg" type="audio/mpeg">
+      <source src="./marta-albarracin-quince-anos.mp3" type="audio/mpeg">
       Tu navegador no soporta audio.
     </audio>
   </div>
@@ -66,28 +66,45 @@
       symbol.setAttribute("d", playing ? "M6 5h4v14H6zm8 0h4v14h-4z" : "M8 5v14l11-7z");
       btn.setAttribute("aria-label", playing ? "Pausar audio" : "Reproducir audio");
     }
+
     btn.addEventListener("click", async () => {
-      if (!audio.paused) audio.pause();
-      else {
-        try { await audio.play(); }
-        catch { title.textContent = "No se pudo reproducir el audio"; }
+      if (!audio.paused) {
+        audio.pause();
+      } else {
+        try {
+          await audio.play();
+        } catch {
+          title.textContent = "No se pudo reproducir el audio";
+        }
       }
       updateButton();
     });
+
     audio.addEventListener("play", updateButton);
     audio.addEventListener("pause", updateButton);
-    audio.addEventListener("ended", () => { updateButton(); slider.value = "0"; });
-    audio.addEventListener("loadedmetadata", () => { total.textContent = fmt(audio.duration); });
-    audio.addEventListener("durationchange", () => { total.textContent = fmt(audio.duration); });
+    audio.addEventListener("ended", () => {
+      updateButton();
+      slider.value = "0";
+    });
+    audio.addEventListener("loadedmetadata", () => {
+      total.textContent = fmt(audio.duration);
+    });
+    audio.addEventListener("durationchange", () => {
+      total.textContent = fmt(audio.duration);
+    });
     audio.addEventListener("timeupdate", () => {
       now.textContent = fmt(audio.currentTime);
-      slider.value = Number.isFinite(audio.duration) && audio.duration > 0 ? (audio.currentTime / audio.duration * 100).toFixed(1) : 0;
+      slider.value = Number.isFinite(audio.duration) && audio.duration > 0
+        ? (audio.currentTime / audio.duration * 100).toFixed(1)
+        : 0;
     });
     slider.addEventListener("input", () => {
-      if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = audio.duration * slider.value / 100;
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = audio.duration * slider.value / 100;
+      }
     });
     audio.addEventListener("error", () => {
-      title.textContent = "Falta subir invitacion.mp3";
+      title.textContent = "Sube marta-albarracin-quince-anos.mp3 al repositorio";
       btn.disabled = true;
     });
   </script>
