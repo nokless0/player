@@ -8,30 +8,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    :root { --rosa: #ec4899; --rosa-claro: #fce7f3; }
+    :root { --dorado: #c9a24a; --dorado-claro: #f7edcf; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: transparent; }
     body { display: grid; place-items: center; padding: 10px; font-family: "Poppins", sans-serif; }
     .player {
       display: flex; align-items: center; gap: 12px;
       width: min(100%, 360px); min-height: 64px; padding: 9px 15px 9px 10px;
-      border: 1px solid rgba(236, 72, 153, .20);
+      border: 1px solid rgba(201, 162, 74, .28);
       border-radius: 999px; background: rgba(255, 255, 255, .84);
-      box-shadow: 0 8px 22px rgba(236, 72, 153, .16);
+      box-shadow: 0 8px 22px rgba(201, 162, 74, .18);
       -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     }
     .play {
       flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 50%;
-      background: var(--rosa); color: white; display: grid; place-items: center;
-      cursor: pointer; box-shadow: 0 3px 9px rgba(236, 72, 153, .25);
+      background: var(--dorado); color: white; display: grid; place-items: center;
+      cursor: pointer; box-shadow: 0 3px 9px rgba(201, 162, 74, .28);
     }
-    .play:focus-visible, .progress:focus-visible { outline: 3px solid #f9a8d4; outline-offset: 3px; }
+    .play:focus-visible, .progress:focus-visible { outline: 3px solid #ead18c; outline-offset: 3px; }
     .play svg { width: 20px; height: 20px; fill: currentColor; }
     .play:disabled { opacity: .55; cursor: not-allowed; }
     .details { min-width: 0; flex: 1; display: grid; gap: 3px; }
-    .title { color: #9d174d; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .progress { width: 100%; margin: 0; cursor: pointer; accent-color: var(--rosa); }
-    .times { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #9d6b7f; font-variant-numeric: tabular-nums; }
+    .title { color: #80601e; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .progress { width: 100%; margin: 0; cursor: pointer; accent-color: var(--dorado); }
+    .times { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #9b895d; font-variant-numeric: tabular-nums; }
     .times span { white-space: nowrap; }
     audio { display: none; }
   </style>
